@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Quién quiere ser millonario? — Lengua y Literatura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       PALETA PASTEL Y VARIABLES (SIN TAILWIND)
+       ========================================================================= */
+    :root {
+      --bg-base: #f7f4fb;
+      --bg-card: #ffffff;
+      --bg-soft: #efeaf7;
+      --pastel-lavender: #dcd2f2;
+      --pastel-lavender-dark: #7d63b8;
+      --pastel-mint: #cdeee0;
+      --pastel-mint-dark: #2c7a5b;
+      --pastel-peach: #fde0cf;
+      --pastel-peach-dark: #b35a2b;
+      --pastel-sky: #d6eaf8;
+      --pastel-sky-dark: #2d6a96;
+      --pastel-rose: #fad6e2;
+      --pastel-rose-dark: #a63d62;
+      --pastel-butter: #fcf0c7;
+      --pastel-butter-dark: #8f6b14;
+      --text-main: #2e293d;
+      --text-muted: #68617d;
+      --border-soft: #e3dcf0;
+      --shadow-soft: 0 10px 28px rgba(72, 56, 112, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(155deg, #f8f5fc 0%, #eef6f9 50%, #fdf3f6 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 18px;
+    }
+
+    /* =========================================================================
+       CONTENEDOR PRINCIPAL Y CABECERA
+       ========================================================================= */
+    .app-shell {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .topbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--pastel-lavender), var(--pastel-butter));
+      border: 2px solid var(--pastel-lavender-dark);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--pastel-lavender-dark);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       BOTONES
+       ========================================================================= */
+    .btn {
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(72, 56, 112, 0.12);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--pastel-lavender);
+      color: var(--pastel-lavender-dark);
+      border-color: #c3b3e8;
+    }
+
+    .btn-mint {
+      background: var(--pastel-mint);
+      color: var(--pastel-mint-dark);
+      border-color: #a9dec7;
+    }
+
+    .btn-peach {
+      background: var(--pastel-peach);
+      color: var(--pastel-peach-dark);
+      border-color: #f6c4a7;
+    }
+
+    .btn-sky {
+      background: var(--pastel-sky);
+      color: var(--pastel-sky-dark);
+      border-color: #b4d5ec;
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-soft);
+    }
+
+    /* =========================================================================
+       CUADRÍCULA DE JUEGO
+       ========================================================================= */
+    .game-grid {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .game-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* =========================================================================
+       COMODINES
+       ========================================================================= */
+    .lifelines-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .lifelines-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .lifeline-btn {
+      background: var(--pastel-butter);
+      color: var(--pastel-butter-dark);
+      border: 1.5px solid #ead184;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .lifeline-btn:hover:not(:disabled) {
+      background: #fae59c;
+      transform: translateY(-1px);
+    }
+
+    .lifeline-btn.used {
+      background: #f1eff5;
+      color: #9e96b3;
+      border-color: #dcd7e8;
+      text-decoration: line-through;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--pastel-lavender-dark);
+    }
+
+    .pill-source {
+      background: var(--pastel-sky);
+      color: var(--pastel-sky-dark);
+    }
+
+    /* =========================================================================
+       CAJA DE COMODÍN / AVISOS
+       ========================================================================= */
+    .message-box {
+      background: var(--pastel-lavender);
+      color: var(--text-main);
+      border-left: 5px solid var(--pastel-lavender-dark);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .message-box.show {
+      display: block;
+    }
+
+    .message-box.info {
+      background: var(--pastel-sky);
+      border-left-color: var(--pastel-sky-dark);
+    }
+
+    .message-box.success {
+      background: var(--pastel-mint);
+      border-left-color: var(--pastel-mint-dark);
+    }
+
+    .message-box.error {
+      background: var(--pastel-rose);
+      border-left-color: var(--pastel-rose-dark);
+    }
+
+    /* =========================================================================
+       PREGUNTA Y OPCIONES
+       ========================================================================= */
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .level-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--pastel-lavender-dark);
+    }
+
+    .prize-label {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--pastel-mint-dark);
+      background: var(--pastel-mint);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .question-text {
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 22px;
+      line-height: 1.45;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #faf8fd;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--pastel-lavender);
+      border-color: var(--pastel-lavender-dark);
+      transform: translateY(-2px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--pastel-sky);
+      color: var(--pastel-sky-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.eliminated {
+      opacity: 0.25;
+      pointer-events: none;
+      background: #f3f2f6;
+    }
+
+    .option-btn.correct {
+      background: var(--pastel-mint);
+      border-color: var(--pastel-mint-dark);
+      color: var(--pastel-mint-dark);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--pastel-mint-dark);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      background: var(--pastel-rose);
+      border-color: var(--pastel-rose-dark);
+      color: var(--pastel-rose-dark);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--pastel-rose-dark);
+      color: #ffffff;
+    }
+
+    .footer-controls {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* =========================================================================
+       ESCALERA DE PREMIOS (15 NIVELES)
+       ========================================================================= */
+    .ladder-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ladder-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 5px;
+    }
+
+    .ladder-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #faf8fd;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+    }
+
+    .ladder-item.safe {
+      background: var(--pastel-sky);
+      color: var(--pastel-sky-dark);
+      font-weight: 700;
+    }
+
+    .ladder-item.current {
+      background: var(--pastel-butter);
+      color: var(--pastel-butter-dark);
+      border-color: #e4c469;
+      font-weight: 800;
+      transform: scale(1.02);
+    }
+
+    .ladder-item.passed {
+      background: var(--pastel-mint);
+      color: var(--pastel-mint-dark);
+    }
+
+    /* =========================================================================
+       PANTALLA DE INICIO / RESUMEN
+       ========================================================================= */
+    .summary-card {
+      text-align: center;
+      padding: 16px 8px;
+    }
+
+    .summary-card h2 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--pastel-lavender-dark);
+    }
+
+    .summary-prize {
+      display: inline-block;
+      margin: 12px 0 18px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: var(--pastel-mint);
+      color: var(--pastel-mint-dark);
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .summary-note {
+      max-width: 620px;
+      margin: 0 auto 22px;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- CABECERA -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">€</div>
+        <div>
+          <h1>¿Quién quiere ser millonario?</h1>
+          <p>Lengua y Literatura · 15 preguntas basadas en tus documentos</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnNewGame" class="btn btn-primary" type="button">Nueva partida (preguntas distintas)</button>
+        <button id="btnWalkAway" class="btn btn-outline" type="button">Plantarse</button>
+      </div>
+    </header>
+
+    <!-- CUERPO DEL JUEGO -->
+    <main class="game-grid">
+      <!-- PANEL PRINCIPAL -->
+      <section class="panel" id="gamePanel">
+        <!-- COMODINES -->
+        <div class="lifelines-bar">
+          <div class="lifelines-group" aria-label="Comodines clásicos">
+            <button id="life5050" class="lifeline-btn" type="button" title="Elimina dos opciones incorrectas">50:50</button>
+            <button id="lifePhone" class="lifeline-btn" type="button" title="Consulta a un compañero">Llamada</button>
+            <button id="lifeAudience" class="lifeline-btn" type="button" title="Porcentaje estimado de la clase">Público</button>
+          </div>
+          <div class="meta-pills">
+            <span class="pill" id="historyPill">Partidas jugadas: 0</span>
+            <span class="pill pill-source" id="sourcePill">Documento: —</span>
+          </div>
+        </div>
+
+        <!-- MENSAJES / PISTAS DE COMODINES -->
+        <div id="messageBox" class="message-box" role="status" aria-live="polite"></div>
+
+        <!-- PANTALLA DE PREGUNTA -->
+        <div id="questionView">
+          <div class="question-header">
+            <span class="level-label" id="levelLabel">Pregunta 1 de 15 · Dificultad: Muy fácil</span>
+            <span class="prize-label" id="prizeLabel">Premio: 100 €</span>
+          </div>
+          <h2 class="question-text" id="questionText">Cargando pregunta...</h2>
+
+          <div class="options-grid" id="optionsGrid"></div>
+
+          <div class="footer-controls">
+            <span id="safeInfo" style="font-size: 0.9rem; color: var(--text-muted);">
+              Seguros: Pregunta 5 (1.000 €) y Pregunta 10 (32.000 €)
+            </span>
+            <button id="btnNext" class="btn btn-mint hidden" type="button">Siguiente pregunta →</button>
+          </div>
+        </div>
+
+        <!-- PANTALLA FINAL -->
+        <div id="summaryView" class="summary-card hidden">
+          <h2 id="summaryTitle">¡Partida terminada!</h2>
+          <p class="summary-note" id="summarySubtitle"></p>
+          <div class="summary-prize" id="summaryPrize">0 €</div>
+          <p class="summary-note" id="summaryStats"></p>
+          <button id="btnPlayAgain" class="btn btn-primary" type="button">Jugar otra partida con preguntas nuevas</button>
+        </div>
+      </section>
+
+      <!-- ESCALERA DE 15 NIVELES -->
+      <aside class="panel">
+        <div class="ladder-title">
+          <span>Escalera de premios</span>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">15 niveles</span>
+        </div>
+        <ul class="ladder-list" id="ladderList"></ul>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    /* =======================================================================
+       ESCALERA OFICIAL DE 15 PREMIOS Y SEGUROS
+       ======================================================================= */
+    const PRIZE_LADDER = [
+      100, 200, 300, 500, 1000,       // 1-5 (seguro en 5)
+      2000, 4000, 8000, 16000, 32000,  // 6-10 (seguro en 10)
+      64000, 125000, 250000, 500000, 1000000 // 11-15
+    ];
+
+    const SAFE_LEVELS = new Set([5, 10]);
+
+    const DIFFICULTY_LABELS = [
+      "Muy fácil", "Muy fácil", "Fácil", "Fácil", "Fácil",
+      "Media-baja", "Media", "Media", "Media-alta", "Media-alta",
+      "Difícil", "Difícil", "Muy difícil", "Muy difícil", "Experto"
+    ];
+
+    /* =======================================================================
+       BANCO DE PREGUNTAS (100% BASADO EN LOS 6 DOCUMENTOS ADJUNTOS)
+       Cada nivel (1 a 15) tiene varias alternativas para que al repetir partida
+       las preguntas cambien.
+       ======================================================================= */
+    const QUESTION_BANK = [
+      // NIVEL 1 (Muy fácil)
+      {
+        level: 1,
+        source: "Elementos comunicación.pdf",
+        q: "¿Quién envía el mensaje en un acto de comunicación?",
+        options: ["El emisor", "El receptor", "El canal", "El ruido"],
+        answer: 0,
+        hint: "En el esquema aparece como 'Envía el mensaje. Ej.: la profesora'."
+      },
+      {
+        level: 1,
+        source: "Texto descriptivo.docx",
+        q: "¿Qué presenta principalmente un texto descriptivo?",
+        options: [
+          "Cómo son las personas, lugares, objetos o animales",
+          "Una secuencia de crímenes policiales",
+          "Diálogos teatrales divididos en actos",
+          "Versos con rima asonante para cantar"
+        ],
+        answer: 0,
+        hint: "Su objetivo es dar una imagen clara y detallada de lo que se describe."
+      },
+      {
+        level: 1,
+        source: "Texto narrativo.docx",
+        q: "¿Qué cuenta un texto narrativo?",
+        options: [
+          "Una historia real o ficticia con personajes en un tiempo y espacio",
+          "Únicamente definiciones de palabras invariables",
+          "La lista de ingredientes de una receta",
+          "Un debate sin personajes ni acción"
+        ],
+        answer: 0,
+        hint: "Relata unos hechos que les ocurren a unos personajes."
+      },
+
+      // NIVEL 2 (Muy fácil)
+      {
+        level: 2,
+        source: "Elementos comunicación.pdf",
+        q: "¿Qué es el canal en la comunicación?",
+        options: [
+          "El medio por el que circula el mensaje",
+          "La interferencia que altera el mensaje",
+          "La persona que interpreta el mensaje",
+          "La situación o el lugar del recreo"
+        ],
+        answer: 0,
+        hint: "Ejemplos del documento: aire, móvil, papel."
+      },
+      {
+        level: 2,
+        source: "Categorías.pdf",
+        q: "¿Qué categoría gramatical nombra personas, animales, objetos, lugares o ideas?",
+        options: ["Sustantivo", "Preposición", "Conjunción", "Interjección"],
+        answer: 0,
+        hint: "Tiene género y número; ejemplos: perro, María, libertad."
+      },
+      {
+        level: 2,
+        source: "Mapa-mental-de-las-figuras-Literarias.pdf",
+        q: "¿Qué figura literaria imita o reproduce un sonido real con palabras (como '¡Bang! ¡Bum! ¡Pum!')?",
+        options: ["Onomatopeya", "Hipérbaton", "Epífora", "Oxímoron"],
+        answer: 0,
+        hint: "Su ejemplo en el mapa mental es '¡Bang! ¡Bum! ¡Pum!'."
+      },
+
+      // NIVEL 3 (Fácil)
+      {
+        level: 3,
+        source: "Elementos comunicación.pdf",
+        q: "¿Qué tipo de comunicación NO usa palabras y se expresa con gestos o miradas?",
+        options: ["Comunicación no verbal", "Comunicación escrita", "Comunicación oral", "Comunicación referencial"],
+        answer: 0,
+        hint: "Ejemplos: sonreír, cruzar los brazos."
+      },
+      {
+        level: 3,
+        source: "Esquemas-genilaes-de-Lengua-y-Literatura_4-4.pdf",
+        q: "¿Cuántos grandes géneros literarios se señalan según la intención del autor?",
+        options: ["Tres", "Dos", "Cinco", "Seis"],
+        answer: 0,
+        hint: "Son narrativo, lírico y dramático."
+      },
+      {
+        level: 3,
+        source: "Mapa-mental-de-las-figuras-Literarias.pdf",
+        q: "¿Cuál de estas oraciones es un ejemplo de hipérbole?",
+        options: [
+          "Te he llamado mil veces.",
+          "El viento susurraba entre los árboles.",
+          "Un silencio ensordecedor.",
+          "El susurro suave de las hojas secas."
+        ],
+        answer: 0,
+        hint: "Exagera una idea para enfatizarla."
+      },
+
+      // NIVEL 4 (Fácil)
+      {
+        level: 4,
+        source: "Categorías.pdf",
+        q: "¿Qué categoría expresa cualidades o propiedades del sustantivo y concuerda con él?",
+        options: ["Adjetivo", "Adverbio", "Preposición", "Pronombre"],
+        answer: 0,
+        hint: "Ejemplos: grande, luminosa, amable."
+      },
+      {
+        level: 4,
+        source: "Texto narrativo.docx",
+        q: "¿Cuál es el orden habitual de la estructura de una narración?",
+        options: [
+          "Planteamiento, nudo, clímax y desenlace",
+          "Nudo, desenlace, planteamiento y clímax",
+          "Conclusión, desarrollo y presentación",
+          "Clímax, prólogo, epílogo y acotación"
+        ],
+        answer: 0,
+        hint: "Empieza presentando la situación inicial y termina resolviendo el conflicto."
+      },
+      {
+        level: 4,
+        source: "Elementos comunicación.pdf",
+        q: "¿Qué nombre reciben las interferencias que dificultan o alteran la comunicación?",
+        options: ["Ruido", "Código", "Referente", "Contexto"],
+        answer: 0,
+        hint: "Ejemplos: distracciones, mala conexión."
+      },
+
+      // NIVEL 5 (Fácil - SEGURO)
+      {
+        level: 5,
+        source: "Mapa-mental-de-las-figuras-Literarias.pdf",
+        q: "¿En qué se diferencia una comparación (símil) de una metáfora según el mapa mental?",
+        options: [
+          "La comparación usa 'como' o 'parece'; la metáfora no",
+          "La metáfora siempre usa 'como'; la comparación nunca",
+          "La comparación solo aparece en teatro",
+          "No hay ninguna diferencia entre ambas"
+        ],
+        answer: 0,
+        hint: "Comparación: 'tan brillante como una estrella'. Metáfora: 'Eres un sol'."
+      },
+      {
+        level: 5,
+        source: "Esquemas-genilaes-de-Lengua-y-Literatura_4-4.pdf",
+        q: "¿Qué género literario predomina en el diálogo, se organiza en actos y escenas e incluye acotaciones?",
+        options: ["Dramático", "Lírico", "Narrativo", "Epistolar"],
+        answer: 0,
+        hint: "Ejemplos: obra de teatro, tragedia, comedia, sainete."
+      },
+      {
+        level: 5,
+        source: "Texto descriptivo.docx",
+        q: "¿Cuáles son las tres partes de la estructura de un texto descriptivo?",
+        options: [
+          "Presentación, desarrollo y conclusión",
+          "Planteamiento, nudo y desenlace",
+          "Estrofa, verso y rima",
+          "Emisor, canal y código"
+        ],
+        answer: 0,
+        hint: "En el esquema figuran como 2.1, 2.2 y 2.3."
+      },
+
+      // NIVEL 6 (Media-baja)
+      {
+        level: 6,
+        source: "Categorías.pdf",
+        q: "¿Qué palabra sustituye a un sustantivo o a un grupo nominal para evitar repeticiones?",
+        options: ["Pronombre", "Determinante", "Interjección", "Conjunción"],
+        answer: 0,
+        hint: "Ejemplos: él, tuyo, nadie, quién."
+      },
+      {
+        level: 6,
+        source: "Texto narrativo.docx",
+        q: "¿Qué pronombres suele usar un narrador en 1.ª persona?",
+        options: ["Yo, me, mi, nosotros", "Él, ella, ellos, les", "Tú, vosotros, os", "Este, aquel, aquello"],
+        answer: 0,
+        hint: "Es protagonista o testigo de la historia."
+      },
+      {
+        level: 6,
+        source: "Esquemas-genilaes-de-Lengua-y-Literatura_4-4.pdf",
+        q: "¿Qué subgénero narrativo es un relato breve con pocos personajes?",
+        options: ["Cuento", "Novela", "Égloga", "Ópera"],
+        answer: 0,
+        hint: "La novela, en cambio, es un relato extenso y complejo."
+      },
+
+      // NIVEL 7 (Media)
+      {
+        level: 7,
+        source: "Mapa-mental-de-las-figuras-Literarias.pdf",
+        q: "¿Qué figura literaria atribuye características humanas a animales o cosas?",
+        options: ["Personificación", "Anáfora", "Epífora", "Aliteración"],
+        answer: 0,
+        hint: "Ejemplo: 'El viento susurraba entre los árboles'."
+      },
+      {
+        level: 7,
+        source: "Categorías.pdf",
+        q: "¿Cuál de los siguientes grupos pertenece a las categorías gramaticales INVARIABLES?",
+        options: [
+          "Adverbio, preposición, conjunción e interjección",
+          "Sustantivo, adjetivo, determinante y verbo",
+          "Pronombre, artículo, numeral y demostrativo",
+          "Verbo, pronombre, adverbio y sustantivo"
+        ],
+        answer: 0,
+        hint: "No tienen variación de género ni número."
+      },
+      {
+        level: 7,
+        source: "Texto narrativo.docx",
+        q: "¿Qué tipo de narración se centra en un crimen y en la investigación?",
+        options: ["Policiaca", "De ciencia ficción", "De aventuras", "Fantástica"],
+        answer: 0,
+        hint: "Ejemplo del esquema: una novela o relato de detectives."
+      },
+
+      // NIVEL 8 (Media)
+      {
+        level: 8,
+        source: "Esquemas-genilaes-de-Lengua-y-Literatura_4-4.pdf",
+        q: "¿Qué subgénero lírico es un poema que expresa tristeza por una pérdida?",
+        options: ["Elegía", "Oda", "Sainete", "Fábula"],
+        answer: 0,
+        hint: "La oda ensalza algo o a alguien."
+      },
+      {
+        level: 8,
+        source: "Elementos comunicación.pdf",
+        q: "¿Cómo se llama el tema o realidad a la que se refiere el mensaje?",
+        options: ["Referente", "Contexto", "Canal", "Código"],
+        answer: 0,
+        hint: "Ejemplo del documento: 'el examen de lengua'."
+      },
+      {
+        level: 8,
+        source: "Texto descriptivo.docx",
+        q: "¿Qué recurso lingüístico aporta cualidades como 'alto, grande, brillante'?",
+        options: ["Adjetivos", "Preposiciones", "Interjecciones", "Pronombres relativos"],
+        answer: 0,
+        hint: "Aparece en el apartado 4. Recursos lingüísticos."
+      },
+
+      // NIVEL 9 (Media-alta)
+      {
+        level: 9,
+        source: "Mapa-mental-de-las-figuras-Literarias.pdf",
+        q: "¿Qué figura literaria repite una o varias palabras al COMIENZO de versos u oraciones?",
+        options: ["Anáfora", "Epífora", "Hipérbaton", "Oxímoron"],
+        answer: 0,
+        hint: "La epífora repite al final."
+      },
+      {
+        level: 9,
+        source: "Texto narrativo.docx",
+        q: "¿Cuál es la diferencia entre tiempo externo y tiempo interno en una narración?",
+        options: [
+          "El externo es época/hora; el interno es el orden de los hechos",
+          "El externo es ficticio; el interno es siempre histórico",
+          "El externo es el narrador; el interno es el lector",
+          "No existe tal distinción en el documento"
+        ],
+        answer: 0,
+        hint: "Tiempo interno: antes, después, al mismo tiempo."
+      },
+      {
+        level: 9,
+        source: "Esquemas-genilaes-de-Lengua-y-Literatura_4-4.pdf",
+        q: "¿Qué subgénero dramático es una obra breve y popular, de carácter cómico?",
+        options: ["Sainete", "Tragedia", "Elegía", "Égloga"],
+        answer: 0,
+        hint: "Pertenece al género dramático."
+      },
+
+      // NIVEL 10 (Media-alta - SEGURO)
+      {
+        level: 10,
+        source: "Mapa-mental-de-las-figuras-Literarias.pdf",
+        q: "¿Qué figura literaria une dos palabras o ideas contrarias, como 'Un silencio ensordecedor'?",
+        options: ["Oxímoron", "Aliteración", "Hipérbole", "Símil"],
+        answer: 0,
+        hint: "Expresa un significado profundo mediante contrarios."
+      },
+      {
+        level: 10,
+        source: "Categorías.pdf",
+        q: "¿Qué caracteriza a una preposición según el esquema de categorías gramaticales?",
+        options: [
+          "Palabra invariable que siempre va delante del término al que rige",
+          "Palabra variable que concuerda en género y número",
+          "Núcleo del predicado con variación de tiempo y modo",
+          "Palabra que sustituye a un sustantivo"
+        ],
+        answer: 0,
+        hint: "Introduce complementos de lugar, tiempo, modo, causa..."
+      },
+      {
+        level: 10,
+        source: "Texto descriptivo.docx",
+        q: "¿Qué orden descriptivo consiste en empezar por los detalles y terminar con una visión global?",
+        options: [
+          "De lo particular a lo general",
+          "De lo general a lo particular",
+          "Orden cronológico inverso",
+          "Orden alfabético"
+        ],
+        answer: 0,
+        hint: "Ejemplo: 'Sus calles, sus edificios, su gente... La ciudad es hermosa'."
+      },
+
+      // NIVEL 11 (Difícil)
+      {
+        level: 11,
+        source: "Mapa-mental-de-las-figuras-Literarias.pdf",
+        q: "¿Qué figura literaria cambia el orden lógico de las palabras en la oración?",
+        options: ["Hipérbaton", "Epífora", "Anáfora", "Onomatopeya"],
+        answer: 0,
+        hint: "Ejemplo: 'Del salón en el ángulo oscuro, de su dueña tal vez olvidada...'."
+      },
+      {
+        level: 11,
+        source: "Esquemas-genilaes-de-Lengua-y-Literatura_4-4.pdf",
+        q: "¿Cómo define el esquema un romance?",
+        options: [
+          "Poema narrativo de versos asonantados",
+          "Poema pastoril sobre la naturaleza y el amor",
+          "Obra dramática con música y canto",
+          "Relato breve que deja una moraleja"
+        ],
+        answer: 0,
+        hint: "Figura dentro de los subgéneros líricos del esquema."
+      },
+      {
+        level: 11,
+        source: "Texto narrativo.docx",
+        q: "¿Qué caracteriza a los personajes 'redondos' en el esquema de narración?",
+        options: [
+          "Evolucionan a lo largo de la historia",
+          "Solo aparecen en el desenlace",
+          "Nunca realizan acciones",
+          "Son siempre narradores externos"
+        ],
+        answer: 0,
+        hint: "Se oponen a los personajes planos."
+      },
+
+      // NIVEL 12 (Difícil)
+      {
+        level: 12,
+        source: "Categorías.pdf",
+        q: "¿Qué diferencia las conjunciones coordinantes de las subordinantes?",
+        options: [
+          "Las coordinantes unen elementos de igual categoría; las subordinantes, de distinta",
+          "Las coordinantes son variables; las subordinantes son invariables",
+          "Las subordinantes siempre van entre signos de exclamación",
+          "No hay diferencia funcional"
+        ],
+        answer: 0,
+        hint: "Coordinante: 'y', 'pero'. Subordinante: 'porque'."
+      },
+      {
+        level: 12,
+        source: "Mapa-mental-de-las-figuras-Literarias.pdf",
+        q: "¿Qué recurso repite sonidos consonánticos para crear ritmo o musicalidad?",
+        options: ["Aliteración", "Hipérbole", "Metáfora", "Epífora"],
+        answer: 0,
+        hint: "Ejemplo: 'El susurro suave de las hojas secas'."
+      },
+      {
+        level: 12,
+        source: "Esquemas-genilaes-de-Lengua-y-Literatura_4-4.pdf",
+        q: "¿Qué subgénero lírico es un poema pastoril sobre la naturaleza y el amor?",
+        options: ["Égloga", "Elegía", "Canción", "Fábula"],
+        answer: 0,
+        hint: "Aparece en la columna LÍRICO del apartado 2."
+      },
+
+      // NIVEL 13 (Muy difícil)
+      {
+        level: 13,
+        source: "Categorías.pdf",
+        q: "En el ejemplo completo del documento ('Ayer María leyó un libro muy interesante'), ¿qué función cumple 'muy'?",
+        options: ["Adverbio", "Determinante", "Sustantivo", "Conjunción"],
+        answer: 0,
+        hint: "Modifica al adjetivo 'interesante'."
+      },
+      {
+        level: 13,
+        source: "Texto narrativo.docx",
+        q: "¿Qué momento de la narración corresponde al clímax?",
+        options: [
+          "El momento de mayor tensión, cuando el problema alcanza su punto más importante",
+          "La presentación de personajes y espacio",
+          "El cierre donde se resuelve el conflicto",
+          "La cita de fuentes bibliográficas"
+        ],
+        answer: 0,
+        hint: "Es el paso 2.3 de la estructura."
+      },
+      {
+        level: 13,
+        source: "Esquemas-genilaes-de-Lengua-y-Literatura_4-4.pdf",
+        q: "¿Qué subgénero dramático se representa con música y canto?",
+        options: ["Ópera", "Sainete", "Drama", "Comedia"],
+        answer: 0,
+        hint: "Está en la lista de subgéneros dramáticos."
+      },
+
+      // NIVEL 14 (Muy difícil)
+      {
+        level: 14,
+        source: "Mapa-mental-de-las-figuras-Literarias.pdf",
+        q: "¿Cuál de estas figuras se ejemplifica con 'Y te vas, y te vas, y te vas...'?",
+        options: ["Epífora", "Hipérbaton", "Personificación", "Comparación"],
+        answer: 0,
+        hint: "Repite una o varias palabras al final de versos u oraciones."
+      },
+      {
+        level: 14,
+        source: "Categorías.pdf",
+        q: "Según el esquema, ¿qué tipos de verbos se mencionan en las características principales?",
+        options: [
+          "Predicativo, copulativo o auxiliar",
+          "Demostrativo, posesivo o numeral",
+          "Coordinante, subordinante o relativo",
+          "Exclamativo, interrogativo o indefinido"
+        ],
+        answer: 0,
+        hint: "Ejemplos: 'ser' (cópula) y 'haber' (auxiliar)."
+      },
+      {
+        level: 14,
+        source: "Texto descriptivo.docx",
+        q: "¿Cuál de los siguientes NO figura como uno de los 4 elementos de la descripción en el apartado 1?",
+        options: [
+          "Rima consonante",
+          "Objeto de la descripción",
+          "Características",
+          "Detalles / Impresiones o valoraciones"
+        ],
+        answer: 0,
+        hint: "Los elementos son objeto, características, detalles e impresiones o valoraciones."
+      },
+
+      // NIVEL 15 (Experto)
+      {
+        level: 15,
+        source: "Categorías.pdf",
+        q: "¿Qué categoría gramatical puede ser artículo, demostrativo, posesivo, numeral, indefinido o interrogativo/exclamativo, siempre delante del sustantivo?",
+        options: ["Determinante", "Pronombre", "Adverbio", "Interjección"],
+        answer: 0,
+        hint: "Concuerda en género y número con el sustantivo."
+      },
+      {
+        level: 15,
+        source: "Texto narrativo.docx",
+        q: "¿Qué rasgo lingüístico predomina en los textos narrativos según el apartado 5?",
+        options: [
+          "Verbos de acción en pasado y conectores temporales y espaciales",
+          "Exclusivamente verbos en futuro imperfecto y rima",
+          "Ausencia total de diálogos y adjetivos",
+          "Fórmulas matemáticas y tablas"
+        ],
+        answer: 0,
+        hint: "Ejemplos del documento: 'fue, dijo, caminó, encontró...'."
+      },
+      {
+        level: 15,
+        source: "Esquemas-genilaes-de-Lengua-y-Literatura_4-4.pdf",
+        q: "¿Qué subgénero narrativo es una historia tradicional con elementos fantásticos?",
+        options: ["Leyenda", "Biografía", "Oda", "Elegía"],
+        answer: 0,
+        hint: "La biografía, en cambio, cuenta la vida real de una persona."
+      }
+    ];
+
+    /* =======================================================================
+       ESTADO DE LA PARTIDA
+       ======================================================================= */
+    const state = {
+      questions: [],
+      currentIndex: 0,
+      answered: false,
+      lifelines: {
+        fifty: false,
+        phone: false,
+        audience: false
+      },
+      gamesPlayed: 0,
+      // Guarda los índices de preguntas usados por nivel para priorizar variedad
+      usedByLevel: {}
+    };
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    // Referencias DOM
+    const el = {
+      btnNewGame: document.getElementById("btnNewGame"),
+      btnPlayAgain: document.getElementById("btnPlayAgain"),
+      btnWalkAway: document.getElementById("btnWalkAway"),
+      btnNext: document.getElementById("btnNext"),
+      life5050: document.getElementById("life5050"),
+      lifePhone: document.getElementById("lifePhone"),
+      lifeAudience: document.getElementById("lifeAudience"),
+      historyPill: document.getElementById("historyPill"),
+      sourcePill: document.getElementById("sourcePill"),
+      messageBox: document.getElementById("messageBox"),
+      questionView: document.getElementById("questionView"),
+      summaryView: document.getElementById("summaryView"),
+      levelLabel: document.getElementById("levelLabel"),
+      prizeLabel: document.getElementById("prizeLabel"),
+      questionText: document.getElementById("questionText"),
+      optionsGrid: document.getElementById("optionsGrid"),
+      ladderList: document.getElementById("ladderList"),
+      summaryTitle: document.getElementById("summaryTitle"),
+      summarySubtitle: document.getElementById("summarySubtitle"),
+      summaryPrize: document.getElementById("summaryPrize"),
+      summaryStats: document.getElementById("summaryStats")
+    };
+
+    /* =======================================================================
+       FUNCIONES AUXILIARES
+       ======================================================================= */
+    function formatEuro(amount) {
+      return `${amount.toLocaleString("es-ES")} €`;
+    }
+
+    function showMessage(text, type = "info") {
+      el.messageBox.textContent = text;
+      el.messageBox.className = `message-box show ${type}`;
+    }
+
+    function hideMessage() {
+      el.messageBox.textContent = "";
+      el.messageBox.className = "message-box";
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /* =======================================================================
+       SELECCIÓN DE 15 PREGUNTAS SIN REPETIR ENTRE PARTIDAS
+       ======================================================================= */
+    function buildRoundQuestions() {
+      const selected = [];
+      for (let lvl = 1; lvl <= 15; lvl++) {
+        const pool = QUESTION_BANK.filter(item => item.level === lvl);
+        if (!state.usedByLevel[lvl]) state.usedByLevel[lvl] = [];
+
+        let available = pool
+          .map((q, idx) => ({ q, idx }))
+          .filter(entry => !state.usedByLevel[lvl].includes(entry.idx));
+
+        // Si ya se han usado todas las variantes de ese nivel, reiniciamos su historial
+        if (available.length === 0) {
+          state.usedByLevel[lvl] = [];
+          available = pool.map((q, idx) => ({ q, idx }));
+        }
+
+        const chosen = available[Math.floor(Math.random() * available.length)];
+        state.usedByLevel[lvl].push(chosen.idx);
+
+        // Barajar opciones manteniendo la respuesta correcta
+        const indexedOptions = chosen.q.options.map((text, i) => ({
+          text,
+          isCorrect: i === chosen.q.answer
+        }));
+        const shuffledOptions = shuffleArray(indexedOptions);
+        const newAnswer = shuffledOptions.findIndex(o => o.isCorrect);
+
+        selected.push({
+          level: chosen.q.level,
+          source: chosen.q.source,
+          q: chosen.q.q,
+          options: shuffledOptions.map(o => o.text),
+          answer: newAnswer,
+          hint: chosen.q.hint
+        });
+      }
+      return selected;
+    }
+
+    /* =======================================================================
+       RENDERIZADO
+       ======================================================================= */
+    function renderLadder() {
+      el.ladderList.innerHTML = "";
+      PRIZE_LADDER.forEach((amount, idx) => {
+        const levelNum = idx + 1;
+        const li = document.createElement("li");
+        li.className = "ladder-item";
+        if (SAFE_LEVELS.has(levelNum)) li.classList.add("safe");
+        if (idx < state.currentIndex) li.classList.add("passed");
+        if (idx === state.currentIndex && !el.summaryView.classList.contains("hidden") === false) {
+          li.classList.add("current");
+        }
+        li.innerHTML = `<span>${levelNum}. ${SAFE_LEVELS.has(levelNum) ? "★" : ""}</span><span>${formatEuro(amount)}</span>`;
+        el.ladderList.appendChild(li);
+      });
+    }
+
+    function updateLifelineButtons() {
+      el.life5050.disabled = state.lifelines.fifty || state.answered;
+      el.life5050.classList.toggle("used", state.lifelines.fifty);
+
+      el.lifePhone.disabled = state.lifelines.phone || state.answered;
+      el.lifePhone.classList.toggle("used", state.lifelines.phone);
+
+      el.lifeAudience.disabled = state.lifelines.audience || state.answered;
+      el.lifeAudience.classList.toggle("used", state.lifelines.audience);
+    }
+
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      state.answered = false;
+      hideMessage();
+      el.btnNext.classList.add("hidden");
+      el.btnWalkAway.disabled = false;
+
+      el.questionView.classList.remove("hidden");
+      el.summaryView.classList.add("hidden");
+
+      const diff = DIFFICULTY_LABELS[state.currentIndex];
+      el.levelLabel.textContent = `Pregunta ${q.level} de 15 · Dificultad: ${diff}`;
+      el.prizeLabel.textContent = `Premio: ${formatEuro(PRIZE_LADDER[state.currentIndex])}`;
+      el.sourcePill.textContent = `Documento: ${q.source}`;
+      el.questionText.textContent = q.q;
+
+      el.optionsGrid.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.dataset.index = String(idx);
+        btn.innerHTML = `<span class="option-letter">${LETTERS[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener("click", () => handleSelectOption(idx));
+        el.optionsGrid.appendChild(btn);
+      });
+
+      updateLifelineButtons();
+      renderLadder();
+    }
+
+    /* =======================================================================
+       LÓGICA DE RESPUESTA Y FIN DE PARTIDA
+       ======================================================================= */
+    function handleSelectOption(selectedIdx) {
+      if (state.answered) return;
+      state.answered = true;
+      el.btnWalkAway.disabled = true;
+      updateLifelineButtons();
+
+      const q = state.questions[state.currentIndex];
+      const buttons = Array.from(el.optionsGrid.querySelectorAll(".option-btn"));
+      buttons.forEach(b => (b.disabled = true));
+
+      if (selectedIdx === q.answer) {
+        buttons[q.answer].classList.add("correct");
+        const currentPrize = PRIZE_LADDER[state.currentIndex];
+
+        if (state.currentIndex === 14) {
+          showMessage(`¡Respuesta correcta! Has ganado el premio máximo de ${formatEuro(currentPrize)}.`, "success");
+          setTimeout(() => finishGame("win", currentPrize), 1100);
+        } else {
+          showMessage(`¡Correcto! Aseguras ${formatEuro(currentPrize)}.`, "success");
+          el.btnNext.classList.remove("hidden");
+        }
+      } else {
+        buttons[selectedIdx].classList.add("wrong");
+        buttons[q.answer].classList.add("correct");
+
+        // Calcular premio de seguro
+        let safePrize = 0;
+        if (state.currentIndex >= 10) safePrize = PRIZE_LADDER[9]; // 32.000 €
+        else if (state.currentIndex >= 5) safePrize = PRIZE_LADDER[4]; // 1.000 €
+
+        showMessage(
+          `Respuesta incorrecta. La opción correcta era ${LETTERS[q.answer]}: ${q.options[q.answer]}.`,
+          "error"
+        );
+        setTimeout(() => finishGame("loss", safePrize), 1500);
+      }
+    }
+
+    function finishGame(reason, prizeAmount) {
+      el.questionView.classList.add("hidden");
+      el.summaryView.classList.remove("hidden");
+      el.btnWalkAway.disabled = true;
+
+      const answeredCorrectly = reason === "win"
+        ? 15
+        : reason === "walk"
+          ? state.currentIndex
+          : state.currentIndex;
+
+      if (reason === "win") {
+        el.summaryTitle.textContent = "¡Enhorabuena, eres millonario/a!";
+        el.summarySubtitle.textContent = "Has superado las 15 preguntas basadas en tus documentos de Lengua y Literatura.";
+      } else if (reason === "walk") {
+        el.summaryTitle.textContent = "Te has plantado a tiempo";
+        el.summarySubtitle.textContent = "Has decidido asegurar tu premio antes de arriesgar en la siguiente pregunta.";
+      } else {
+        el.summaryTitle.textContent = "Fin de la partida";
+        el.summarySubtitle.textContent = "Has fallado, pero conservas el último nivel seguro alcanzado.";
+      }
+
+      el.summaryPrize.textContent = formatEuro(prizeAmount);
+      el.summaryStats.textContent = `Preguntas acertadas en esta partida: ${answeredCorrectly} de 15 · Partidas completadas: ${state.gamesPlayed}`;
+      renderLadder();
+    }
+
+    /* =======================================================================
+       COMODINES CLÁSICOS
+       ======================================================================= */
+    function use5050() {
+      if (state.lifelines.fifty || state.answered) return;
+      state.lifelines.fifty = true;
+      updateLifelineButtons();
+
+      const q = state.questions[state.currentIndex];
+      const wrongIndices = [0, 1, 2, 3].filter(i => i !== q.answer);
+      const toEliminate = shuffleArray(wrongIndices).slice(0, 2);
+
+      const buttons = el.optionsGrid.querySelectorAll(".option-btn");
+      toEliminate.forEach(idx => buttons[idx].classList.add("eliminated"));
+
+      showMessage("Comodín 50:50 activado: se han eliminado dos opciones incorrectas.", "info");
+    }
+
+    function usePhone() {
+      if (state.lifelines.phone || state.answered) return;
+      state.lifelines.phone = true;
+      updateLifelineButtons();
+
+      const q = state.questions[state.currentIndex];
+      const activeButtons = Array.from(el.optionsGrid.querySelectorAll(".option-btn"))
+        .filter(b => !b.classList.contains("eliminated"));
+
+      // Probabilidad de acierto alta en llamada, algo menor en niveles muy altos
+      const accuracy = state.currentIndex < 10 ? 0.85 : 0.7;
+      let suggestedIdx = q.answer;
+      if (Math.random() > accuracy && activeButtons.length > 1) {
+        const others = activeButtons
+          .map(b => Number(b.dataset.index))
+          .filter(i => i !== q.answer);
+        suggestedIdx = others[Math.floor(Math.random() * others.length)];
+      }
+
+      showMessage(
+        `Llamada: "Creo que es la ${LETTERS[suggestedIdx]} (${q.options[suggestedIdx]}). Pista del apunte: ${q.hint}"`,
+        "info"
+      );
+    }
+
+    function useAudience() {
+      if (state.lifelines.audience || state.answered) return;
+      state.lifelines.audience = true;
+      updateLifelineButtons();
+
+      const q = state.questions[state.currentIndex];
+      const activeIndices = Array.from(el.optionsGrid.querySelectorAll(".option-btn"))
+        .filter(b => !b.classList.contains("eliminated"))
+        .map(b => Number(b.dataset.index));
+
+      const percentages = [0, 0, 0, 0];
+      const correctShare = activeIndices.includes(q.answer)
+        ? Math.max(38, 76 - state.currentIndex * 3)
+        : 0;
+
+      let remaining = 100;
+      if (correctShare > 0) {
+        percentages[q.answer] = correctShare;
+        remaining -= correctShare;
+      }
+
+      const others = activeIndices.filter(i => i !== q.answer);
+      others.forEach((idx, i) => {
+        if (i === others.length - 1) {
+          percentages[idx] = remaining;
+        } else {
+          const slice = Math.floor(Math.random() * (remaining + 1));
+          percentages[idx] = slice;
+          remaining -= slice;
+        }
+      });
+
+      const summary = LETTERS.map((ltr, i) => `${ltr}: ${percentages[i]}%`).join(" · ");
+      showMessage(`Público (clase): ${summary}`, "info");
+    }
+
+    /* =======================================================================
+       INICIO DE PARTIDA
+       ======================================================================= */
+    function startNewGame() {
+      if (state.questions.length > 0 && !el.summaryView.classList.contains("hidden")) {
+        // Ya se contabilizó al terminar
+      } else if (state.questions.length > 0) {
+        state.gamesPlayed += 1;
+      }
+      el.historyPill.textContent = `Partidas jugadas: ${state.gamesPlayed}`;
+
+      state.questions = buildRoundQuestions();
+      state.currentIndex = 0;
+      state.lifelines = { fifty: false, phone: false, audience: false };
+      renderQuestion();
+    }
+
+    // Eventos
+    el.btnNewGame.addEventListener("click", startNewGame);
+    el.btnPlayAgain.addEventListener("click", startNewGame);
+    el.btnNext.addEventListener("click", () => {
+      state.currentIndex += 1;
+      renderQuestion();
+    });
+    el.btnWalkAway.addEventListener("click", () => {
+      if (state.answered) return;
+      const prize = state.currentIndex === 0 ? 0 : PRIZE_LADDER[state.currentIndex - 1];
+      finishGame("walk", prize);
+    });
+
+    el.life5050.addEventListener("click", use5050);
+    el.lifePhone.addEventListener("click", usePhone);
+    el.lifeAudience.addEventListener("click", useAudience);
+
+    // Arranque inicial
+    state.questions = buildRoundQuestions();
+    renderQuestion();
+  </script>
+</body>
+</html>
